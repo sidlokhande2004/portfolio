@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddharth Lokhande | Aspiring Full Stack Developer</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        },
+                        accent: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 8s infinite',
+                        'cursor': 'cursor .75s step-end infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.08)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        cursor: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle background grid pattern */
+        .bg-grid-pattern {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(129, 140, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(129, 140, 248, 0.07) 1px, transparent 1px);
+        }
+
+        /* Scroll reveal utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Print styles for Resume Modal */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-printable-area, #resume-printable-area * {
+                visibility: visible;
+            }
+            #resume-printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 overflow-x-hidden">
+
+    <!-- Background Grid & Ambient Orbs -->
+    <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0"></div>
+    <div class="fixed top-16 -left-24 w-80 h-80 bg-brand-500/20 dark:bg-brand-600/15 rounded-full blur-3xl animate-blob pointer-events-none z-0"></div>
+    <div class="fixed bottom-16 -right-24 w-96 h-96 bg-accent-500/20 dark:bg-accent-500/10 rounded-full blur-3xl animate-blob animation-delay-2000 pointer-events-none z-0"></div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="relative w-9 h-9 rounded-full p-0.5 bg-gradient-to-br from-brand-500 to-accent-500 shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+                        <img src="E:\Portfolio\siddharth.jpeg" alt="Siddharth Lokhande" onerror="this.onerror=null;this.src='https://placehold.co/100x100/4f46e5/ffffff?text=SL';" class="w-full h-full rounded-full object-cover object-[center_20%]">
+                    </div>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                        Siddharth<span class="text-brand-500">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+                    <a href="#home" data-section="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-brand-600 dark:text-brand-400 bg-brand-500/10 transition-colors">Home</a>
+                    <a href="#about" data-section="about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                    <a href="#skills" data-section="skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Skills</a>
+                    <a href="#projects" data-section="projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Projects</a>
+                    <a href="#education" data-section="education" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Education</a>
+                    <a href="#contact" data-section="contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+                        <i id="theme-icon" class="fa-solid fa-sun text-amber-400"></i>
+                    </button>
+
+                    <!-- Resume Modal Button -->
+                    <button onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all active:scale-95">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span>Resume</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">About</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Projects</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Education</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-500/10 hover:text-brand-500">Contact</a>
+            <div class="pt-2">
+                <button onclick="openResumeModal(); toggleMobileMenu(false);" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-600 text-white text-sm font-semibold shadow-md">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>View / Print Resume</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="home" class="pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Intro & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Availability & Location Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/25 text-brand-600 dark:text-brand-300 text-xs sm:text-sm font-medium">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent-500"></span>
+                        </span>
+                        <span>Open to Full Stack Developer Opportunities</span>
+                        <span class="text-slate-400">•</span>
+                        <span class="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300">
+                            <i class="fa-solid fa-location-dot text-brand-500"></i> Nashik, Maharashtra
+                        </span>
+                    </div>
+
+                    <!-- Name & Dynamic Role -->
+                    <div class="space-y-3">
+                        <p class="font-mono text-sm sm:text-base text-brand-600 dark:text-brand-400 font-medium">
+                            &lt;HelloWorld /&gt; I am
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                            Siddharth <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-indigo-400 to-accent-400">Lokhande</span>
+                        </h1>
+                        <div class="text-lg sm:text-2xl font-semibold text-slate-700 dark:text-slate-200 flex flex-wrap items-center gap-2 pt-1 min-h-[2.25rem]">
+                            <span>Aspiring Full Stack Developer</span>
+                            <span class="text-slate-400">|</span>
+                            <span class="font-mono text-brand-600 dark:text-accent-400">
+                                <span id="typed-role">MCA Student</span><span class="inline-block w-0.5 h-6 bg-brand-500 dark:bg-accent-400 ml-0.5 align-middle animate-cursor"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Concise Value Pitch -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Building scalable, secure full-stack web applications with <strong class="text-slate-900 dark:text-white font-semibold">Java, Spring Boot, Python, JavaScript & MySQL</strong>. Currently pursuing my MCA at MET Institute of Engineering, Nashik.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Get in Touch</span>
+                        </a>
+                        <button onclick="openResumeModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-white font-semibold text-sm sm:text-base border border-slate-200 dark:border-slate-700 shadow-sm transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-file-arrow-down text-brand-500"></i>
+                            <span>View / Download Resume</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Social & Contact Strip -->
+                <!-- Right Column: Portrait & Interactive Developer Profile Card -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Framed Portrait Card -->
+                    <div class="relative group mx-auto max-w-sm lg:max-w-none">
+                        <!-- Ambient Glow -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500 via-indigo-500 to-accent-400 opacity-45 blur-lg group-hover:opacity-75 transition-opacity duration-500"></div>
+                        
+                        <div class="relative rounded-3xl p-1.5 bg-gradient-to-br from-brand-500/80 via-indigo-500/60 to-accent-400/80 shadow-2xl">
+                            <div class="relative rounded-[20px] overflow-hidden bg-slate-900 aspect-[4/4.3]">
+                                <img 
+                                    src="siddharth.jpeg" 
+                                    alt="Siddharth Lokhande - Full Stack Developer" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x650/1e293b/ffffff?text=Siddharth+Lokhande';"
+                                    class="w-full h-full object-cover object-[center_20%] group-hover:scale-[1.03] transition-transform duration-500"
+                                >
+                                <!-- Subtle Bottom Gradient Overlay -->
+                                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-transparent"></div>
+                                
+                                <!-- Floating Status & Role Badge on Portrait -->
+                                <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900/85 backdrop-blur-md border border-white/10 shadow-lg">
+                                    <div class="min-w-0">
+                                        <p class="text-xs sm:text-sm font-bold text-white truncate">Siddharth Lokhande</p>
+                                        <p class="text-[11px] font-mono text-accent-400 truncate">Java • Spring Boot • Full Stack</p>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[11px] font-semibold shrink-0">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        Open to Opportunities
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compact Interactive Developer Code Card -->
+                    <div class="rounded-2xl bg-slate-900 dark:bg-slate-900/95 border border-slate-800 shadow-xl overflow-hidden backdrop-blur-xl">
+                        <!-- Window Header -->
+                        <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950/90 border-b border-slate-800">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <span class="font-mono text-xs text-slate-400">DeveloperProfile.java</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-brand-500/20 text-brand-300">Spring Boot</span>
+                        </div>
+                        <!-- Code Content -->
+                        <div class="p-4 sm:p-5 font-mono text-xs leading-relaxed text-slate-300 overflow-x-auto">
+<pre><code><span class="text-purple-400">@RestController</span>
+<span class="text-purple-400">public class</span> <span class="text-amber-300">SiddharthController</span> {
+  <span class="text-purple-400">@GetMapping</span>(<span class="text-emerald-400">"/api/stack"</span>)
+  <span class="text-sky-400">public</span> List&lt;String&gt; <span class="text-blue-400">coreSkills</span>() {
+    <span class="text-purple-400">return</span> List.of(<span class="text-emerald-400">"Java"</span>, <span class="text-emerald-400">"Spring Boot"</span>, <span class="text-emerald-400">"Python"</span>, <span class="text-emerald-400">"JS"</span>, <span class="text-emerald-400">"MySQL"</span>);
+  }
+}</code></pre>
+                        </div>
+                        <!-- Quick Stats Footer -->
+                        <div class="grid grid-cols-3 border-t border-slate-800 bg-slate-950/60 divide-x divide-slate-800 text-center">
+                            <div class="p-2.5">
+                                <div class="text-base font-bold text-white">5+</div>
+                                <div class="text-[11px] text-slate-400">Languages</div>
+                            </div>
+                            <div class="p-2.5">
+                                <div class="text-base font-bold text-accent-400">Full-Stack</div>
+                                <div class="text-[11px] text-slate-400">Spring & Web</div>
+                            </div>
+                            <div class="p-2.5">
+                                <div class="text-base font-bold text-brand-400">7.33</div>
+                                <div class="text-[11px] text-slate-400">B.Sc CS CGPA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT & AREAS OF INTEREST ==================== -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider">01. About Me</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Career Summary & Focus Areas</h2>
+                </div>
+                <div class="h-1 w-24 bg-gradient-to-r from-brand-500 to-accent-400 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Summary Card -->
+                <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-lg backdrop-blur-md flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400 text-xs font-semibold">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span>Professional Profile</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <img src="siddharth.jpg"  onerror="this.onerror=null;this.src='https://placehold.co/100x100/4f46e5/ffffff?text=SL';" class="w-10 h-10 rounded-full object-cover object-[center_20%] ring-2 ring-brand-500/50">
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-900 dark:text-white">Siddharth Lokhande</p>
+                                    <p class="text-slate-500 dark:text-slate-400">MCA Student • Nashik</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-base sm:text-lg text-slate-700 dark:text-slate-200 leading-relaxed">
+                            Motivated and detail-oriented MCA Student with a strong foundation in <span class="text-brand-600 dark:text-brand-400 font-semibold">Java, Python, Spring Boot, HTML, CSS, JavaScript & MySQL</span>. Passionate about building scalable web applications and solving real-world problems through technology.
+                        </p>
+                        <p class="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Hands-on experience developing full-stack projects with end-to-end authentication, automated background workflows, database persistence, and third-party API integrations. A quick learner with strong problem-solving, teamwork, and communication skills, seeking an opportunity as a <strong class="text-slate-900 dark:text-white font-semibold">Full Stack Developer</strong> to contribute and grow in a dynamic organization.
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+                        <div>
+                            <span class="text-slate-400 block text-xs">Location</span>
+                            <span class="font-semibold text-slate-800 dark:text-slate-100">Nashik, MH - 422010</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-xs">Current Degree</span>
+                            <span class="font-semibold text-slate-800 dark:text-slate-100">MCA (2025 – 2027)</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <span class="text-slate-400 block text-xs">Primary Stack</span>
+                            <span class="font-semibold text-brand-600 dark:text-accent-400">Java + Spring Boot</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Areas of Interest Grid -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                    <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 transition-all shadow-sm flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-cubes"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Object-Oriented Programming</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Modular, maintainable software architecture using SOLID principles, encapsulation, and inheritance in Java & Python.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-accent-500/60 transition-all shadow-sm flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-accent-500/15 text-accent-500 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Data Structures & Algorithms</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Analytical problem-solving, algorithmic optimization, and efficient data manipulation.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/60 transition-all shadow-sm flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Database Management (DBMS)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">Relational schema modeling, SQL query optimization, and ORM integration with Hibernate / JPA.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 transition-all shadow-sm flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Web Development</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">End-to-end full-stack web apps combining responsive UIs with secure RESTful & MVC backends.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTERACTIVE SKILLS SECTION ==================== -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider">02. Technical Arsenal</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Skills & Technologies</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Filter by domain to explore my full-stack toolkit</p>
+            </div>
+
+            <!-- Interactive Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2 mb-8" id="skill-filters">
+                <button data-filter="all" class="skill-tab active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 text-white shadow-md shadow-brand-600/20 transition-all">
+                    All Skills (19)
+                </button>
+                <button data-filter="languages" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                    Languages
+                </button>
+                <button data-filter="frontend" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                    Frontend
+                </button>
+                <button data-filter="backend" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                    Backend
+                </button>
+                <button data-filter="databases" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                    Databases
+                </button>
+                <button data-filter="tools" class="skill-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                    Tools & Platforms
+                </button>
+            </div>
+
+            <!-- Skills Grid Container (Populated dynamically via JS) -->
+            <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Cards injected via script -->
+            </div>
+        </section>
+
+        <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider">03. Featured Work</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Full-Stack Applications</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Click any project to inspect full architecture & features</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Project 1: MaintenX -->
+                <article class="group rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-brand-500/70 shadow-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <!-- Decorative Visual Banner -->
+                        <div class="relative h-48 bg-gradient-to-br from-brand-600 via-indigo-700 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-white/10 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white font-mono text-xs font-medium">
+                                    Full-Stack Enterprise Web App
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white text-lg">
+                                    <i class="fa-solid fa-building-shield"></i>
+                                </div>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold text-white tracking-tight">MaintenX</h3>
+                                <p class="text-indigo-100 text-sm">Society Management & Automated Billing Platform</p>
+                            </div>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="p-6 space-y-5">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Comprehensive society management platform featuring multi-role RBAC (Admin, Secretary, Member), automated monthly billing via Quartz Scheduler, Razorpay payment gateway integration, and instant iText PDF invoice generation.
+                            </p>
+
+                            <!-- Key Highlights Preview -->
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span>Role-based authentication & authorization via <strong>Spring Security</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span>Automated billing & late penalty jobs using <strong>Quartz Scheduler</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span><strong>Razorpay API</strong> payments, <strong>JavaMail API</strong> alerts & <strong>iText PDF</strong> invoices.</span>
+                                </li>
+                            </ul>
+
+                            <!-- Tech Stack Pills -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 font-mono text-xs font-medium">Java</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 font-mono text-xs font-medium">Spring Boot</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-300 font-mono text-xs font-medium">Spring Security</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Quartz Scheduler</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Razorpay API</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">iText PDF</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer CTA -->
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">6 Core Modules Integrated</span>
+                        <button onclick="openProjectModal('maintenx')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-semibold transition-all">
+                            <span>Inspect Architecture</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Project 2: Smart Public Transport System -->
+                <article class="group rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-accent-500/70 shadow-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+                    <div>
+                        <!-- Decorative Visual Banner -->
+                        <div class="relative h-48 bg-gradient-to-br from-teal-600 via-emerald-700 to-slate-900 p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-white/10 blur-xl group-hover:scale-125 transition-transform duration-500"></div>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white font-mono text-xs font-medium">
+                                    Full-Stack Civic Web App
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white text-lg">
+                                    <i class="fa-solid fa-bus-simple"></i>
+                                </div>
+                            </div>
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-bold text-white tracking-tight">Smart Public Transport System</h3>
+                                <p class="text-teal-100 text-sm">Fleet, Route, Driver & Passenger Operations Portal</p>
+                            </div>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="p-6 space-y-5">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                                End-to-end public transit operations system built with Spring Boot and Thymeleaf, enabling centralized administration of buses, transit routes, assigned drivers, and passenger records with secure role-based access.
+                            </p>
+
+                            <!-- Key Highlights Preview -->
+                            <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span>Secure user authentication and role-based access via <strong>Spring Security</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span>Dedicated modules for <strong>Bus, Route, Driver & Passenger</strong> management.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                    <span>Relational persistence in <strong>MySQL</strong> using <strong>Spring Data JPA</strong> & responsive <strong>Thymeleaf</strong> UI.</span>
+                                </li>
+                            </ul>
+
+                            <!-- Tech Stack Pills -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <span class="px-2.5 py-1 rounded-lg bg-accent-500/10 text-teal-700 dark:text-accent-400 font-mono text-xs font-medium">Java</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-accent-500/10 text-teal-700 dark:text-accent-400 font-mono text-xs font-medium">Spring Boot</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-accent-500/10 text-teal-700 dark:text-accent-400 font-mono text-xs font-medium">Spring Security</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Thymeleaf</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">MySQL</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs">Spring Data JPA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer CTA -->
+                    <div class="px-6 py-4 bg-slate-50/80 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">4 Core Transit Modules</span>
+                        <button onclick="openProjectModal('transport')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition-all">
+                            <span>Inspect Architecture</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION TIMELINE SECTION ==================== -->
+        <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider">04. Academic Background</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Education Timeline</h2>
+                </div>
+                <div class="h-1 w-24 bg-gradient-to-r from-brand-500 to-accent-400 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-brand-500/40 ml-4 sm:ml-6 space-y-10">
+                <!-- Education 1: MCA -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-brand-600 ring-4 ring-slate-50 dark:ring-slate-950 flex items-center justify-center">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    </span>
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white/95 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 shadow-lg hover:border-brand-500/50 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300 font-mono text-xs font-semibold">
+                                <i class="fa-regular fa-calendar"></i> 2025 – 2027 (Currently Pursuing)
+                            </span>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                Postgraduate
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Master of Computer Applications (MCA)</h3>
+                        <p class="text-base font-medium text-brand-600 dark:text-accent-400 mt-1 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>MET Institute of Engineering, Nashik</span>
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Currently pursuing postgraduate studies with a strong focus on enterprise software development, relational databases, and modern full-stack web technologies.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Education 2: B.Sc Computer Science -->
+                <div class="relative pl-8 sm:pl-10">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-accent-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                    <div class="p-6 sm:p-7 rounded-2xl bg-white/95 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 shadow-lg hover:border-accent-500/50 transition-all">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-500/15 text-teal-700 dark:text-accent-400 font-mono text-xs font-semibold">
+                                <i class="fa-regular fa-calendar"></i> 2022 – 2025
+                            </span>
+                            <span class="text-xs font-bold px-3 py-1 rounded-lg bg-brand-500/15 text-brand-600 dark:text-brand-300 font-mono">
+                                Overall CGPA: 7.33
+                            </span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Bachelor of Science in Computer Science</h3>
+                        <p class="text-base font-medium text-slate-700 dark:text-slate-300 mt-1 flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns text-accent-500"></i>
+                            <span>Bhonsala Military College, Nashik (SPPU)</span>
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+                            Graduated with an overall CGPA of 7.33 under Savitribai Phule Pune University (SPPU), building foundational expertise in Object-Oriented Programming, Data Structures, Operating Systems, and DBMS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== INTERACTIVE CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="font-mono text-sm text-brand-600 dark:text-brand-400 font-semibold uppercase tracking-wider">05. Get In Touch</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-1">Let's Connect & Build</h2>
+                </div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Available for Full Stack Developer roles, internships & collaborations</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Direct Contact Cards -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Email Card with Copy-to-Clipboard -->
+                    <div class="p-5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-xs font-medium text-slate-400 block">Email Address</span>
+                                <a href="mailto:siddharthlokhande018@gmail.com" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-500 truncate block">
+                                    siddharthlokhande018@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <button onclick="copyText('siddharthlokhande018@gmail.com', this)" title="Copy Email" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 transition-all">
+                            <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Phone Card with Copy -->
+                    <div class="p-5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-medium text-slate-400 block">Phone / WhatsApp</span>
+                                <a href="tel:+919146114125" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-500">
+                                    +91 9146114125
+                                </a>
+                            </div>
+                        </div>
+                        <button onclick="copyText('+91 9146114125', this)" title="Copy Phone" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 transition-all">
+                            <i class="fa-regular fa-copy"></i> <span>Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="p-5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-brand-500/15 text-brand-500 flex items-center justify-center shrink-0 text-lg">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-medium text-slate-400 block">Location</span>
+                            <span class="text-sm font-semibold text-slate-900 dark:text-white">Nashik, Maharashtra - 422010</span>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn & Portfolio Card -->
+                    <div class="p-5 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#0A66C2]/15 text-[#0A66C2] flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-xs font-medium text-slate-400 block">LinkedIn Profile</span>
+                                <a href="https://linkedin.com/in/siddharth-lokhande-517045362" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-brand-500 truncate block">
+                                    linkedin.com/in/siddharth-lokhande-517045362
+                                </a>
+                            </div>
+                        </div>
+                        <a href="https://linkedin.com/in/siddharth-lokhande-517045362" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-[#0A66C2] hover:text-white text-slate-600 dark:text-slate-300 text-xs font-semibold shrink-0 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Contact Form -->
+                <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Send a Direct Message</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Have an opportunity or project in mind? Drop a message below.</p>
+
+                    <form id="contact-form" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+                                <input type="text" id="sender-name" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email Address</label>
+                                <input type="email" id="sender-email" required placeholder="e.g. hr@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Subject</label>
+                            <input type="text" id="message-subject" required placeholder="Full Stack Developer Opportunity / Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message-body" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+                            <textarea id="message-body" rows="4" required placeholder="Hi Siddharth, we reviewed your portfolio and would love to discuss..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-brand-500 transition-colors resize-none"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                            <button type="submit" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-brand-600/25 transition-all active:scale-95">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Message</span>
+                            </button>
+                            <a href="mailto:siddharthlokhande018@gmail.com" class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-brand-500 underline">
+                                Or open in default mail app
+                            </a>
+                        </div>
+                    </form>
+
+                    <!-- Instant Confirmation Banner (Hidden by default) -->
+                    <div id="form-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-lg mt-0.5 text-emerald-500"></i>
+                        <div>
+                            <p class="font-bold">Message Received, Thank You!</p>
+                            <p class="text-xs mt-0.5 opacity-90" id="form-feedback-detail">Your message has been logged for Siddharth Lokhande. You can also reach out directly at siddharthlokhande018@gmail.com.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 border-t border-slate-200 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center text-white font-mono font-bold text-sm">
+                    SL
+                </div>
+                <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">Siddharth Lokhande</span>
+                <span class="text-xs text-slate-400">• Nashik, Maharashtra</span>
+            </div>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400 text-center">
+                Crafted with Java & Full-Stack Passion • © <span id="current-year"></span> Siddharth Lokhande
+            </p>
+
+            <div class="flex items-center gap-3">
+                <a href="https://linkedin.com/in/siddharth-lokhande-517045362" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://siddharthlokhande2004.netlify.app" target="_blank" rel="noopener noreferrer" aria-label="Portfolio" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-accent-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
+                <a href="mailto:siddharthlokhande018@gmail.com" aria-label="Email" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT ARCHITECTURE MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-6 sm:p-8">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-500 hover:text-white text-slate-600 dark:text-slate-300 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="project-modal-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== PRINT-READY RESUME MODAL ==================== -->
+    <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white text-slate-900 border border-slate-300 shadow-2xl">
+            <!-- Sticky Top Action Bar (Hidden when printing) -->
+            <div class="no-print sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-slate-900 text-white border-b border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-pdf text-rose-400 text-lg"></i>
+                    <span class="font-semibold text-sm sm:text-base">Siddharth_Lokhande_Resume.pdf</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs sm:text-sm font-semibold transition-all">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <button onclick="closeResumeModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-rose-500 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Resume Sheet -->
+            <div id="resume-printable-area" class="p-6 sm:p-10 space-y-6 text-slate-800 bg-white">
+                <!-- Resume Header -->
+                <div class="border-b-2 border-slate-900 pb-4 text-center sm:text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <img src="1000149382.jpg" alt="Siddharth Lokhande" onerror="this.onerror=null;this.src='https://placehold.co/120x120/4f46e5/ffffff?text=SL';" class="w-16 h-16 rounded-full object-cover object-[center_20%] border-2 border-brand-600 shadow-sm shrink-0">
+                        <div>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">SIDDHARTH LOKHANDE</h1>
+                            <p class="text-sm sm:text-base font-semibold text-brand-700 mt-0.5">Aspiring Full Stack Developer | MCA Student</p>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-600 space-y-1 sm:text-right">
+                        <p>Nashik, Maharashtra - 422010 | +91 9146114125</p>
+                        <p>siddharthlokhande018@gmail.com</p>
+                        <p>linkedin.com/in/siddharth-lokhande-517045362 | siddharthlokhande2004.netlify.app</p>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Summary</h2>
+                    <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                        Motivated and detail-oriented MCA Student with a strong foundation in Java, Python, Spring Boot, HTML, CSS, JavaScript & MySQL. Passionate about building scalable web applications and solving real-world problems through technology. Hands-on experience developing full-stack projects. A quick learner with strong problem-solving, teamwork, and communication skills, seeking an opportunity as a Full Stack Developer to contribute and grow in a dynamic organization.
+                    </p>
+                </div>
+
+                <!-- Skills -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Skills</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm text-slate-700">
+                        <p><strong class="text-slate-900">Languages:</strong> Java, Python, C, PHP, JavaScript</p>
+                        <p><strong class="text-slate-900">Frontend:</strong> HTML5, CSS3, Bootstrap, Thymeleaf</p>
+                        <p><strong class="text-slate-900">Backend:</strong> Spring Boot, Spring MVC, Spring Security, Flask</p>
+                        <p><strong class="text-slate-900">Databases:</strong> MySQL, PostgreSQL</p>
+                        <p class="sm:col-span-2"><strong class="text-slate-900">Tools/Platforms:</strong> VS Code, MySQL Workbench, IntelliJ IDEA, Git, GitHub</p>
+                    </div>
+                </div>
+
+                <!-- Areas of Interest -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Areas of Interest</h2>
+                    <p class="text-xs sm:text-sm text-slate-700">Object-Oriented Programming, Data Structures & Algorithms, Database Management (DBMS), Web Development</p>
+                </div>
+
+                <!-- Projects -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-3">Projects</h2>
+                    
+                    <div class="mb-4">
+                        <h3 class="text-sm sm:text-base font-bold text-slate-950">MaintenX - Full-Stack Society Management Web Application</h3>
+                        <p class="text-xs text-slate-600 italic mb-1.5">
+                            <strong>Technologies:</strong> Frontend: HTML, CSS, Bootstrap, JavaScript | Backend: Java, Spring Boot | Database: MySQL | Tools/Libraries: Spring Security, Spring Data JPA (Hibernate), Quartz Scheduler, iText PDF, JavaMail API, Razorpay API
+                        </p>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                            <li>Implemented secure role-based authentication and authorization for Admin, Secretary, and Member using Spring Security.</li>
+                            <li>Automated monthly maintenance bill generation and late payment penalty calculation using scheduled background jobs.</li>
+                            <li>Integrated secure online payment processing through the Razorpay API.</li>
+                            <li>Developed email notification functionality using JavaMail API for maintenance reminders, payment confirmations, and announcements.</li>
+                            <li>Built complaint management and announcement modules to streamline communication between society members and management.</li>
+                            <li>Generated downloadable PDF invoices and maintenance reports using iText PDF, with member and payment records stored in MySQL using Spring Data JPA.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-slate-950">Smart Public Transport System</h3>
+                        <p class="text-xs text-slate-600 italic mb-1.5">
+                            <strong>Technologies:</strong> Java, Spring Boot, Spring Security, Thymeleaf, MySQL
+                        </p>
+                        <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+                            <li>Developed a full-stack web application for public transport management.</li>
+                            <li>Implemented secure user authentication and role-based access.</li>
+                            <li>Created modules for bus management, route management, driver management, and passenger management.</li>
+                            <li>Integrated MySQL database using Spring Data JPA.</li>
+                            <li>Designed responsive web pages using Thymeleaf.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h2>
+                    <div class="space-y-2.5 text-xs sm:text-sm">
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-900">
+                                <span>MET Institute of Engineering, Nashik</span>
+                                <span>2025 - 2027</span>
+                            </div>
+                            <p class="text-slate-700">Master of Computer Applications (MCA) - Currently pursuing, with focus on software development, databases, and web technologies.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-900">
+                                <span>Bhonsala Military College, Nashik (SPPU)</span>
+                                <span>2022 - 2025</span>
+                            </div>
+                            <p class="text-slate-700">Bachelor of Science in Computer Science - Overall CGPA: 7.33</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+    <script>
+        // Set Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Theme Toggle Logic (Dark Mode First)
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function updateThemeIcon() {
+            if (htmlEl.classList.contains('dark')) {
+                themeIcon.className = 'fa-solid fa-sun text-amber-400';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-slate-700';
+            }
+        }
+
+        // Check saved preference or default to dark
+        const savedTheme = localStorage.getItem('sl-portfolio-theme');
+        if (savedTheme === 'light') {
+            htmlEl.classList.remove('dark');
+        } else {
+            htmlEl.classList.add('dark');
+        }
+        updateThemeIcon();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('sl-portfolio-theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+
+        // 2. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        function toggleMobileMenu(forceState) {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+            if (shouldShow) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-xmark text-base';
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fa-solid fa-bars text-base';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+
+        // 3. Dynamic Typing / Rotating Role Effect
+        const roles = [
+            "MCA Student",
+            "Full Stack Java Developer",
+            "Spring Boot Backend Engineer",
+            "Web Application Builder"
+        ];
+        let roleIndex = 0;
+        let charIndex = roles[0].length;
+        let isDeleting = true;
+        const typedRoleEl = document.getElementById('typed-role');
+
+        function typeRoleLoop() {
+            const currentWord = roles[roleIndex];
+            if (isDeleting) {
+                charIndex--;
+                typedRoleEl.textContent = currentWord.substring(0, charIndex);
+            } else {
+                charIndex++;
+                typedRoleEl.textContent = currentWord.substring(0, charIndex);
+            }
+
+            let delay = isDeleting ? 45 : 85;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                delay = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 350;
+            }
+            setTimeout(typeRoleLoop, delay);
+        }
+        setTimeout(typeRoleLoop, 1800);
+
+        // 4. Skills Data & Interactive Filtering
+        const skillsData = [
+            // Languages
+            { name: 'Java', category: 'languages', badge: 'Core', icon: 'fa-brands fa-java', color: 'text-orange-500' },
+            { name: 'Python', category: 'languages', badge: 'Scripting & Web', icon: 'fa-brands fa-python', color: 'text-sky-400' },
+            { name: 'C', category: 'languages', badge: 'Foundational', icon: 'fa-solid fa-code', color: 'text-blue-500' },
+            { name: 'PHP', category: 'languages', badge: 'Web', icon: 'fa-brands fa-php', color: 'text-indigo-400' },
+            { name: 'JavaScript', category: 'languages', badge: 'ES6+', icon: 'fa-brands fa-js', color: 'text-amber-400' },
+            // Frontend
+            { name: 'HTML5', category: 'frontend', badge: 'Semantic', icon: 'fa-brands fa-html5', color: 'text-orange-600' },
+            { name: 'CSS3', category: 'frontend', badge: 'Responsive', icon: 'fa-brands fa-css3-alt', color: 'text-blue-500' },
+            { name: 'Bootstrap', category: 'frontend', badge: 'UI Framework', icon: 'fa-brands fa-bootstrap', color: 'text-purple-500' },
+            { name: 'Thymeleaf', category: 'frontend', badge: 'SSR Engine', icon: 'fa-solid fa-leaf', color: 'text-emerald-500' },
+            // Backend
+            { name: 'Spring Boot', category: 'backend', badge: 'Microservices/REST', icon: 'fa-solid fa-power-off', color: 'text-emerald-400' },
+            { name: 'Spring MVC', category: 'backend', badge: 'Architecture', icon: 'fa-solid fa-layer-group', color: 'text-green-500' },
+            { name: 'Spring Security', category: 'backend', badge: 'Auth & RBAC', icon: 'fa-solid fa-shield-halved', color: 'text-brand-400' },
+            { name: 'Flask', category: 'backend', badge: 'Python Web', icon: 'fa-solid fa-flask', color: 'text-slate-400' },
+            // Databases
+            { name: 'MySQL', category: 'databases', badge: 'Relational DB', icon: 'fa-solid fa-database', color: 'text-sky-500' },
+            { name: 'PostgreSQL', category: 'databases', badge: 'Relational DB', icon: 'fa-solid fa-server', color: 'text-indigo-400' },
+            // Tools & Platforms
+            { name: 'VS Code', category: 'tools', badge: 'IDE', icon: 'fa-solid fa-laptop-code', color: 'text-sky-400' },
+            { name: 'MySQL Workbench', category: 'tools', badge: 'DB Design', icon: 'fa-solid fa-table', color: 'text-amber-500' },
+            { name: 'IntelliJ IDEA', category: 'tools', badge: 'Java IDE', icon: 'fa-solid fa-terminal', color: 'text-rose-500' },
+            { name: 'Git & GitHub', category: 'tools', badge: 'Version Control', icon: 'fa-brands fa-github', color: 'text-slate-300' }
+        ];
+
+        const skillsGrid = document.getElementById('skills-grid');
+        const skillTabs = document.querySelectorAll('.skill-tab');
+
+        function renderSkills(filter = 'all') {
+            const filtered = filter === 'all'
+                ? skillsData
+                : skillsData.filter(s => s.category === filter);
+
+            skillsGrid.innerHTML = filtered.map(skill => `
+                <div class="group p-4 rounded-2xl bg-white/95 dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-brand-500/70 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xl ${skill.color} group-hover:scale-110 transition-transform">
+                            <i class="${skill.icon}"></i>
+                        </div>
+                        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                            ${skill.category}
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${skill.name}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${skill.badge}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        skillTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                skillTabs.forEach(t => {
+                    t.classList.remove('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/20');
+                    t.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                });
+                tab.classList.add('active', 'bg-brand-600', 'text-white', 'shadow-md', 'shadow-brand-600/20');
+                tab.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                renderSkills(tab.dataset.filter);
+            });
+        });
+
+        renderSkills('all');
+
+        // 5. Project Architecture Modal Data & Handlers
+        const projectDetails = {
+            maintenx: {
+                title: 'MaintenX - Full-Stack Society Management Web Application',
+                subtitle: 'End-to-End Automated Billing, Payments & Society Operations Suite',
+                gradient: 'from-brand-600 to-indigo-700',
+                stack: {
+                    Frontend: ['HTML', 'CSS', 'Bootstrap', 'JavaScript'],
+                    Backend: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA (Hibernate)'],
+                    Database: ['MySQL'],
+                    Integrations: ['Quartz Scheduler', 'Razorpay API', 'iText PDF', 'JavaMail API']
+                },
+                features: [
+                    'Implemented secure role-based authentication and authorization for Admin, Secretary, and Member using Spring Security.',
+                    'Automated monthly maintenance bill generation and late payment penalty calculation using scheduled background jobs (Quartz Scheduler).',
+                    'Integrated secure online payment processing through the Razorpay API.',
+                    'Developed email notification functionality using JavaMail API for maintenance reminders, payment confirmations, and announcements.',
+                    'Built complaint management and announcement modules to streamline communication between society members and management.',
+                    'Generated downloadable PDF invoices and maintenance reports using iText PDF, with member and payment records stored in MySQL using Spring Data JPA.'
+                ]
+            },
+            transport: {
+                title: 'Smart Public Transport System',
+                subtitle: 'Centralized Fleet, Route, Driver & Passenger Management Application',
+                gradient: 'from-teal-600 to-emerald-700',
+                stack: {
+                    Frontend: ['Thymeleaf', 'HTML5', 'CSS3', 'Responsive UI'],
+                    Backend: ['Java', 'Spring Boot', 'Spring Security', 'Spring Data JPA'],
+                    Database: ['MySQL']
+                },
+                features: [
+                    'Developed a full-stack web application for public transport management.',
+                    'Implemented secure user authentication and role-based access.',
+                    'Created modules for bus management, route management, driver management, and passenger management.',
+                    'Integrated MySQL database using Spring Data JPA.',
+                    'Designed responsive web pages using Thymeleaf.'
+                ]
+            }
+        };
+
+        const projectModal = document.getElementById('project-modal');
+        const projectModalContent = document.getElementById('project-modal-content');
+
+        function openProjectModal(key) {
+            const p = projectDetails[key];
+            if (!p) return;
+
+            const stackHtml = Object.entries(p.stack).map(([layer, items]) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+                    <span class="text-xs font-mono uppercase tracking-wider text-brand-600 dark:text-brand-400 font-semibold block mb-2">${layer}</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${items.map(item => `<span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-200">${item}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            projectModalContent.innerHTML = `
+                <div class="pr-8">
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-300 font-mono text-xs font-semibold mb-2">
+                        System Architecture & Implementation
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+                    <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1">${p.subtitle}</p>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">Technology Stack Breakdown</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${stackHtml}
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">Key Engineering Highlights</h4>
+                    <ul class="space-y-2.5">
+                        ${p.features.map(f => `
+                            <li class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/80 text-sm text-slate-700 dark:text-slate-200">
+                                <i class="fa-solid fa-circle-check text-accent-500 mt-1 shrink-0"></i>
+                                <span>${f}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+            projectModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // 6. Resume Modal Handlers
+        const resumeModal = document.getElementById('resume-modal');
+
+        function openResumeModal() {
+            resumeModal.classList.remove('hidden');
+            resumeModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeResumeModal() {
+            resumeModal.classList.add('hidden');
+            resumeModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closeResumeModal();
+            }
+        });
+
+        // 7. Copy to Clipboard Utility (using execCommand fallback for iframe safety)
+        function copyText(text, btnEl) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const span = btnEl.querySelector('span');
+                const icon = btnEl.querySelector('i');
+                const origText = span.textContent;
+                span.textContent = 'Copied!';
+                icon.className = 'fa-solid fa-check text-emerald-400';
+                setTimeout(() => {
+                    span.textContent = origText;
+                    icon.className = 'fa-regular fa-copy';
+                }, 2000);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // 8. Interactive Contact Form Handler
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const formFeedbackDetail = document.getElementById('form-feedback-detail');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('message-subject').value.trim();
+
+            formFeedbackDetail.textContent = `Thanks ${name} (${email})! Your inquiry regarding "${subject}" is ready. Siddharth will follow up with you shortly.`;
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+        });
+
+        // 9. Scroll Reveal & Active Nav Highlighting
+        const revealElements = document.querySelectorAll('.reveal');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 140;
+                if (window.scrollY >= top) {
+                    current = sec.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                if (link.dataset.section === current) {
+                    link.classList.add('text-brand-600', 'dark:text-brand-400', 'bg-brand-500/10');
+                    link.classList.remove('text-slate-600', 'dark:text-slate-300');
+                } else {
+                    link.classList.remove('text-brand-600', 'dark:text-brand-400', 'bg-brand-500/10');
+                    link.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
